@@ -54,6 +54,11 @@ on charger
     insmod /vendor/lib/modules/mmi_discrete_turbo_charger.ko
     insmod /vendor/lib/modules/tcpc_sgm7220.ko
 
+on boot
+    # Touchscreen
+    chown system system /sys/class/touchscreen/primary/gesture
+    chmod 0660 /sys/class/touchscreen/primary/gesture
+
 service capsense_reset /system/vendor/bin/capsense_reset
     class core
     user system
